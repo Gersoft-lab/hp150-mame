@@ -1,0 +1,149 @@
+# HP-150 for MAME — user guide
+
+The HP-150 ("Touchscreen", Hewlett-Packard, 1983) is an Intel 8088 desktop with HP's own firmware, its own OEM
+MS-DOS and an HP-IB disc bus. It is **not** an IBM PC compatible. This guide covers the MAME driver `hp150`.
+
+The `hp150` driver is under review for MAME
+([pull request #16499](https://github.com/mamedev/mame/pull/16499)). Until it is merged, build MAME from that branch.
+
+## ROMs
+
+The `hp150` ROM set:
+
+| BIOS | Files | Size |
+|---|---|---|
+| `revd` (default) | `1818-3324.u64`, `1818-3437.u63`, `1818-3436.u62`, `1818-3435.u61`, `1818-3325.u65` | 5 × 32K |
+| `150ii` | `1818-3952.u64`, `1818-3953.u63`, `1818-3954.u62`, `1818-3955.u61`, `1818-3951.u65` | 5 × 32K |
+| both | `1818-3328.u513` (character generator) | 16K |
+| both | `hp150_nvram.bin` (default configuration memory) | 256 bytes |
+
+Put the ROM files in `roms/hp150/` (or `roms/hp150.zip`). The 8041A keyboard/touchscreen controller (`8041a.u510`)
+has not been dumped; MAME lists it as missing and simulates it.
+
+`revd` is the HP-150's own firmware. `150ii` is a later HP 150 II firmware set, which also boots on the emulated
+HP-150; it is optional. The Rev. D chips and the character generator match the public dump `HP-150_2419` on bitsavers
+(`pdf/hp/hp150/firmware/`). The HP 150 II set is the one published by the HP Computer Museum.
+
+`hp150_nvram.bin` is in this repository, [`roms/hp150_nvram.bin`](roms/hp150_nvram.bin): the configuration memory
+of a physical HP-150 after a factory reset (batteries removed), the default values saved from the configuration
+screens, and one boot. It holds settings only, no HP code.
+
+## Disc drives
+
+The machine has no internal drive: everything is on the HP-IB bus. The slots `-ieee0` to `-ieee7` are **empty by
+default** (the base model shipped without a drive), so add at least one drive.
+
+| Option | Drive | Media |
+|---|---|---|
+| `hp9133xv` | HP 9133XV: 14.5M Winchester + 3.5" floppy | `-hard <image.chd>`, `-flop <disc>` |
+| `hp9133v` | 4.8M Winchester + floppy | `-hard <image.chd>`, `-flop <disc>` |
+| `hp9133v004` | 4.6M Winchester as four volumes + floppy | `-hard <image.chd>`, `-flop <disc>` |
+| `hp9133xv010` | 10M Winchester (option 010) + floppy | `-hard <image.chd>`, `-flop <disc>` |
+| `hp9134xv` | 14.5M Winchester, no floppy | `-hard <image.chd>` |
+| `hp9133` | HP9133 Floppy/Fixed disk drive (MAME's existing device) | `-hard <image.chd>`, `-flop <disc>` |
+| `hp9122c` | HP9122C dual floppy drive (MAME's existing device) | `-flop1 <disc>`, `-flop2 <disc>` |
+| `hp9895` | HP9895 floppy drive (MAME's existing device) | `-flop1 <disc>`, `-flop2 <disc>` |
+| `remote488` | IEEE-488 remotizer (MAME's existing device) | `-bitb <target>` |
+
+Hard disc images: `.chd`. Floppy images: `.td0`, `.mfm`, `.imd`, `.mfi` and the other formats MAME's floppy drives
+accept.
+
+The 9133XV comes with its Winchester at HP-IB address 0 and its floppy drive at 2, so the HP-150 boots from the hard
+disc. To boot from a floppy, open **Tab → Machine Configuration** and set **HPIB address** to 0 under
+*HP9133XV disc drive (floppy board)* and to 2 under *HP9133XV disc drive (Winchester board)*.
+
+A raw 9133XV hard disc image (`.hpi` from HPDrive/HPDir, 14,570,496 bytes) is converted with:
+
+```
+chdman createhd -i disc.hpi -o disc.chd -chs 306,6,31 -ss 256 -c none
+```
+
+A blank hard disc image for the 9133 family is made with `chdman`:
+
+```
+chdman createhd -o blank.chd -chs 306,6,31 -ss 256 -c none     (hp9133xv, hp9134xv)
+chdman createhd -o blank.chd -chs 306,2,31 -ss 256 -c none     (hp9133v)
+chdman createhd -o blank.chd -chs 306,2,30 -ss 256 -c none     (hp9133v004)
+chdman createhd -o blank.chd -chs 306,4,31 -ss 256 -c none     (hp9133xv010)
+```
+
+Then format it from MS-DOS on the emulated machine (`FORMAT`), booted from a floppy.
+
+## Command lines
+
+```
+mame hp150 -ieee0 hp9133xv -hard <image.chd>
+mame hp150 -ieee0 hp9133xv -flop sysmasta
+```
+
+`sysmasta` is the HP 150 System Master Disc (A.01.04, MS-DOS 2.01) in MAME's `hp150_flop` software list; it boots to the
+P.A.M. menu once the floppy board is set to HP-IB address 0 (see above). MAME looks for it in
+`roms/hp150_flop/sysmasta/` (or `sysmasta.zip`).
+
+| Option | Effect |
+|---|---|
+| `-bios revd` / `-bios 150ii` | firmware set (default `revd`) |
+| `-ram 256k` / `384k` / `512k` / `640k` | RAM (default `256k`) |
+| `-mouse -lightgun` | the host mouse becomes the finger on the touchscreen |
+| `-tpm 2674a` | fits the integral thermal printer; printed bytes go to a `-prin` file |
+| `-port1 <device>` | Port 1, the datacomm serial port (RS-232/422). Empty by default. Example: `-port1 null_modem -bitb <file>` writes what the HP-150 sends on Port 1 to a file |
+| `-port2 <device>` | Port 2, the serial port for peripherals (RS-232). Empty by default. Example: `-port2 microsoft_mouse`, the serial mouse used by HP's Windows |
+
+Both ports take any device from MAME's standard RS-232 list (`mame hp150 -listslots`), plus `microsoft_mouse`.
+
+Capturing the serial output of Port 1 to a file:
+
+```
+mame hp150 -ieee0 hp9133xv -hard <image.chd> -flop <disc> -port1 null_modem -bitb port1.bin
+```
+
+Everything the HP-150 sends on Port 1 is written to `port1.bin`. The null modem runs at 9600 baud by default: set
+**Tab → Machine Configuration → TX Baud / RX Baud** to the speed configured for Port 1 on the HP-150.
+
+## Keyboard
+
+The keyboard is **positional**: a key on your PC sends the HP-150 key at the same place, and the HP-150 firmware
+picks the character from the country set in its configuration. Use MAME's own menu (**Tab → Input**) to see or
+change any assignment.
+
+Keys with no PC counterpart:
+
+| HP-150 key | PC key |
+|---|---|
+| f1 … f8 | F1 … F8 |
+| Clear line / Clear display | F9 / F10 |
+| Menu | F11 |
+| User/System | F12 |
+| Stop | Num Lock |
+| Reset/Break | Pause |
+| Extend (left / right) | Left Alt / AltGr |
+| Prev / Next | Page Up / Page Down |
+| Select | End |
+| Insert line / Delete line | Home / Right Ctrl |
+| Insert char / Delete char | Insert / Delete |
+| Print | Print Screen |
+| Keypad Send / Keypad `,` | keypad `=` / keypad `,` (if your keyboard has neither, reassign them in Tab → Input) |
+
+**Esc** is sent to the HP-150; it does not quit MAME. Quit with MAME's UI or by closing the window.
+
+**Scroll Lock** gives the keyboard to MAME's own controls and back. While MAME has it, F1-F12 also trigger MAME
+functions (F3 = reset, F12 = snapshot) as well as the HP-150 keys; press Scroll Lock again to return.
+
+**Restarting the machine.** The simplest way is MAME's **F3**: Scroll Lock, F3, Scroll Lock. On the HP-150 itself,
+**Shift + Reset/Break** is a soft reset and **Ctrl + Shift + Reset/Break** restarts the machine. On Windows, holding Ctrl
+turns Pause into another key (Break), so Ctrl + Shift + Pause never reaches the HP-150. To use it, add Ctrl + Pause to
+Reset/Break: Tab → Input Settings → Input Assignments (this system), highlight **Reset/Break**, press **→** so that the
+prompt offers to append (**or**), press Enter, press **Ctrl + Pause**, and wait one second.
+
+## Configuration and first boot
+
+The configuration memory defaults to the values of HP's configuration screens, with **Op Sys Dev = HP-IB 0**.
+With nothing at that address the firmware reports `Load Op Sys failed, Op Sys device not found`; with a drive
+there but no media, `Load Op Sys fail`. Change `Op Sys Dev` in the machine's own configuration screens.
+
+## Known limitations
+
+- **Save states are partial.** A state saved at rest or during a hard disc transfer restores; one saved during a
+  floppy transfer may not.
+- Terminal mode is not functionally verified.
+- The keyboard and touchscreen controller is simulated (no dump of the 8041A).
