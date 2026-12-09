@@ -3,8 +3,12 @@
 The HP-150 ("Touchscreen", Hewlett-Packard, 1983) is an Intel 8088 desktop with HP's own firmware, its own OEM
 MS-DOS and an HP-IB disc bus. It is **not** an IBM PC compatible. This guide covers the MAME driver `hp150`.
 
-The `hp150` driver is under review for MAME
-([pull request #16499](https://github.com/mamedev/mame/pull/16499)). Until it is merged, build MAME from that branch.
+The `hp150` driver is merged into MAME
+([pull request #16499](https://github.com/mamedev/mame/pull/16499)) and will ship in the next official release. Until
+then, build MAME from `master`, download MAME's own Windows build of the merge commit from
+[GitHub Actions](https://github.com/mamedev/mame/actions/runs/48342937066) (artifact `mame-windows-gcc-x64-…`; a
+GitHub account is required), or use the ready-to-run Windows package from the [releases](https://github.com/Gersoft-lab/hp150-mame/releases): a
+light MAME build with the HP-150 only, a launcher and a notice (no ROM, no disc image).
 
 ## ROMs
 
@@ -110,7 +114,6 @@ Keys with no PC counterpart:
 
 | HP-150 key | PC key |
 |---|---|
-| f1 … f8 | F1 … F8 |
 | Clear line / Clear display | F9 / F10 |
 | Menu | F11 |
 | User/System | F12 |
