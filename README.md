@@ -53,7 +53,7 @@ Hard disc images: `.chd`. Floppy images: `.td0`, `.mfm`, `.imd`, `.mfi` and the 
 accept.
 
 The 9133XV comes with its Winchester at HP-IB address 0 and its floppy drive at 2, so the HP-150 boots from the hard
-disc. To boot from a floppy, open **Tab → Machine Configuration** and set **HPIB address** to 0 under
+disc. To boot from a floppy, open MAME's menu (**Scroll Lock**, then **Tab**; see *Keyboard*) → **Machine Configuration** and set **HPIB address** to 0 under
 *HP9133XV disc drive (floppy board)* and to 2 under *HP9133XV disc drive (Winchester board)*.
 
 A raw 9133XV hard disc image (`.hpi` from HPDrive/HPDir, 14,570,496 bytes) is converted with:
@@ -102,12 +102,12 @@ mame hp150 -ieee0 hp9133xv -hard <image.chd> -flop <disc> -port1 null_modem -bit
 ```
 
 Everything the HP-150 sends on Port 1 is written to `port1.bin`. The null modem runs at 9600 baud by default: set
-**Tab → Machine Configuration → TX Baud / RX Baud** to the speed configured for Port 1 on the HP-150.
+**Scroll Lock, Tab → Machine Configuration → TX Baud / RX Baud** to the speed configured for Port 1 on the HP-150.
 
 ## Keyboard
 
 The keyboard is **positional**: a key on your PC sends the HP-150 key at the same place, and the HP-150 firmware
-picks the character from the country set in its configuration. Use MAME's own menu (**Tab → Input**) to see or
+picks the character from the country set in its configuration. Use MAME's own menu (**Scroll Lock, Tab → Input**) to see or
 change any assignment.
 
 Keys with no PC counterpart:
@@ -125,17 +125,18 @@ Keys with no PC counterpart:
 | Insert line / Delete line | Home / Right Ctrl |
 | Insert char / Delete char | Insert / Delete |
 | Print | Print Screen |
-| Keypad Send / Keypad `,` | keypad `=` / keypad `,` (if your keyboard has neither, reassign them in Tab → Input) |
+| Keypad Send / Keypad `,` | keypad `=` / keypad `,` (if your keyboard has neither, reassign them in Scroll Lock, Tab → Input) |
 
 **Esc** is sent to the HP-150; it does not quit MAME. Quit with MAME's UI or by closing the window.
 
-**Scroll Lock** gives the keyboard to MAME's own controls and back. While MAME has it, F1-F12 also trigger MAME
+**Scroll Lock** gives the keyboard to MAME's own controls and back. Once the HP-150 is running, the keyboard goes to
+the HP-150: press Scroll Lock before **Tab** to open MAME's menu. While MAME has the keyboard, F1-F12 also trigger MAME
 functions (F3 = reset, F12 = snapshot) as well as the HP-150 keys; press Scroll Lock again to return.
 
 **Restarting the machine.** The simplest way is MAME's **F3**: Scroll Lock, F3, Scroll Lock. On the HP-150 itself,
 **Shift + Reset/Break** is a soft reset and **Ctrl + Shift + Reset/Break** restarts the machine. On Windows, holding Ctrl
 turns Pause into another key (Break), so Ctrl + Shift + Pause never reaches the HP-150. To use it, add Ctrl + Pause to
-Reset/Break: Tab → Input Settings → Input Assignments (this system), highlight **Reset/Break**, press **→** so that the
+Reset/Break: Scroll Lock, Tab → Input Settings → Input Assignments (this system), highlight **Reset/Break**, press **→** so that the
 prompt offers to append (**or**), press Enter, press **Ctrl + Pause**, and wait one second.
 
 ## Configuration and first boot
