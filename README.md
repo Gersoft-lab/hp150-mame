@@ -165,8 +165,27 @@ The configuration memory defaults to the values of HP's configuration screens, w
 With nothing at that address the firmware reports `Load Op Sys failed, Op Sys device not found`; with a drive
 there but no media, `Load Op Sys fail`. Change `Op Sys Dev` in the machine's own configuration screens.
 
+## Adding files to a hard disc image
+
+The [`hp150_disk/`](hp150_disk/) folder holds a PowerShell tool that lists, adds, extracts and deletes files in a
+9133 hard disc image (`.chd`, or a raw image), using MAME's `chdman`:
+
+```
+.\hp150_disk.ps1 -Image disk.chd -List
+.\hp150_disk.ps1 -Image disk.chd -Put C:\src\NC.EXE -To NC/NC.EXE
+.\hp150_disk.ps1 -Image disk.chd -Get NC/NC.EXE -OutFile NC.EXE
+```
+
+It keeps a backup of the image and checks the file system before and after every change. Details and limits are in
+its [README](hp150_disk/README.md).
+
 ## Known limitations
 
 - **Save states are partial.** A state saved at rest or during a hard disc transfer restores; one saved during a
   floppy transfer may not.
 - The keyboard and touchscreen controller is simulated (no dump of the 8041A).
+
+## License
+
+This guide and the files in this repository are provided under the [MIT License](LICENSE), "as is", without warranty
+of any kind. MAME and the HP ROMs are not part of this repository and keep their own terms.
