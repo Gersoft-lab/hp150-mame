@@ -169,5 +169,4 @@ there but no media, `Load Op Sys fail`. Change `Op Sys Dev` in the machine's own
 
 - **Save states are partial.** A state saved at rest or during a hard disc transfer restores; one saved during a
   floppy transfer may not.
-- Terminal mode is not functionally verified.
 - The keyboard and touchscreen controller is simulated (no dump of the 8041A).
