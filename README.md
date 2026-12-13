@@ -110,6 +110,26 @@ The keyboard is **positional**: a key on your PC sends the HP-150 key at the sam
 picks the character from the country set in its configuration. Use MAME's own menu (**Scroll Lock, Tab → Input**) to see or
 change any assignment.
 
+**Keyboard language.** The default configuration memory is set to US. The [`nvram/`](nvram/) folder holds the
+configuration memory of a real HP-150 set to each of the other 15 keyboard languages (factory defaults, only the
+language changed; settings only, no HP code):
+
+| File | Language | File | Language |
+|---|---|---|---|
+| `hp150_nvram_se.bin` | Swedish | `hp150_nvram_es-419.bin` | Spanish (Latin America) |
+| `hp150_nvram_fi.bin` | Finnish | `hp150_nvram_nl.bin` | Dutch |
+| `hp150_nvram_dk.bin` | Danish | `hp150_nvram_de-ch.bin` | Swiss German |
+| `hp150_nvram_no.bin` | Norwegian | `hp150_nvram_fr-ch.bin` | Swiss French |
+| `hp150_nvram_de.bin` | German | `hp150_nvram_fr-ca.bin` | Canadian French |
+| `hp150_nvram_uk.bin` | United Kingdom | `hp150_nvram_fr.bin` | French |
+| `hp150_nvram_es.bin` | Spanish (Europe) | `hp150_nvram_it.bin` | Italian |
+| | | `hp150_nvram_nl-be.bin` | Flemish |
+
+Copy the one you want, renamed `nvram`, to `nvram\hp150\` in your MAME folder (create the folders), before starting
+the machine; if that file already exists, replace it. MAME saves the configuration memory there on exit, so the
+choice stays. Set your PC to the same keyboard layout. The language can also be changed on the machine itself, in
+its configuration screens.
+
 Keys with no PC counterpart:
 
 | HP-150 key | PC key |
