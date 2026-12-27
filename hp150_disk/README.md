@@ -1,9 +1,9 @@
-# HP-150 hard-disk image tools
+# HP 150 hard-disk image tools
 
 > **Use at your own risk.** These scripts modify disk images. Always work on a copy and keep a backup of your original image. The software is provided "as is", without warranty of any kind; the author accepts no liability for lost or damaged data. See [LICENSE](LICENSE).
 
 Add, extract, list and delete files in a hard-disk image of the HP 9133XV family
-(HP-150, MS-DOS, FAT12, 256-byte sectors), without MAME or a real machine.
+(HP 150, MS-DOS, FAT12, 256-byte sectors), without MAME or a real machine.
 
 ## Requirements
 
