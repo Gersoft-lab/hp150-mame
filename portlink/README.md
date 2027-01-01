@@ -37,7 +37,7 @@ speed configured for Port 1 on the HP 150 (factory setting: 2400).
 | `-r file` | write the port number to this file once ready, or `error`; for scripts |
 | `-w seconds` | stop if MAME has not connected after this time (default 60) |
 | `-t name` | terminal type given to the Telnet host (default `HP2623A`) |
-| `-l file` | write a trace of both directions; it contains everything typed, passwords included |
+| `-l file` | write a trace of the data exchanged with the host, including any password sent to it |
 
 portlink only accepts connections from the same PC. It ends when the host closes the connection, or shortly after MAME
 is closed.

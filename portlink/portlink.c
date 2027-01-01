@@ -16,7 +16,7 @@
       -r file   once ready, write the port number to this file; "error" if something failed
       -w secs   end if MAME has not connected after this time (default: 60)
       -t name   Telnet terminal type (default: HP2623A)
-      -l file   write a trace of both directions; it contains everything typed, passwords included
+      -l file   write a trace of the data exchanged with the host, including any password sent to it
 */
 
 #ifdef _WIN32
